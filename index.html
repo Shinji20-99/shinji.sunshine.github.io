@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUAH😚</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(160deg,#ff9a9e,#fad0c4);
+}
+
+.page{display:none;height:100vh;padding:20px;}
+.active{display:block;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  height:100%;
+  align-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.75);
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.screen{
+  position:fixed;
+  inset:0;
+  display:none;
+  background:black;
+  color:white;
+  padding:20px;
+  overflow-y:auto;
+}
+.screen.active{display:block;}
+
+.back{
+  background:hotpink;
+  border:none;
+  padding:10px;
+  border-radius:8px;
+  color:white;
+  margin-top:20px;
+}
+
+.food-box{text-align:center;margin-bottom:20px;}
+
+.lyrics-wrapper{
+  position:relative;
+  height:260px;
+  margin-top:15px;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+.song-title{
+  position:absolute;
+  top:10px;
+  left:10px;
+  font-size:12px;
+  padding:4px 8px;
+  background:rgba(0,0,0,0.4);
+  border-radius:6px;
+  z-index:3;
+}
+
+.lyrics{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  overflow-y:auto;   /* 👈 ADD THIS */
+  padding-bottom:20px; /* 👈 IMPORTANT */
+}
+.line{
+  display:block;
+  margin:4px 0;
+  opacity:0.5;
+  white-space:pre-wrap;
+}
+
+.song1{color:#ff4fd8;text-shadow:0 0 10px #ff4fd8;}
+.song2{color:#4fd1ff;text-shadow:0 0 10px #4fd1ff;}
+
+.cursor{animation:blink .7s infinite;}
+@keyframes blink{50%{opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="grid">
+    <div class="card" onclick="openPage('pic1')">Her Pic 📸</div>
+    <div class="card" onclick="openPage('pic2')">My Pic 📸</div>
+    <div class="card" onclick="openPage('food1')">Her Food 🍖</div>
+    <div class="card" onclick="openPage('food2')">My Food 🍖</div>
+    <div class="card" onclick="openPage('song1')">Her Song 🎶</div>
+    <div class="card" onclick="openPage('song2')">My Song 🎶</div>
+  </div>
+</div>
+
+<!-- PIC 1 -->
+<div id="pic1" class="screen">
+<h2>Her Pic</h2>
+<img src="pic1.jpg" style="width:100%;border-radius:10px;">
+<img src="pic2.jpg" style="width:100%;border-radius:10px;">
+<img src="pic3.jpg" style="width:100%;border-radius:10px;">
+<button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<!-- PIC 2 -->
+<div id="pic2" class="screen">
+<h2>My Pic</h2>
+<img src="my1.jpg" style="width:100%;border-radius:10px;">
+<img src="my2.jpg" style="width:100%;border-radius:10px;">
+<img src="my3.jpg" style="width:100%;border-radius:10px;">
+<button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<!-- FOOD 1 -->
+<div id="food1" class="screen">
+<h2>Her Food</h2>
+<div class="food-box"><img src="shomai.jpg" style="width:100%"><p>Shomai</p></div>
+<div class="food-box"><img src="crabs.jpg" style="width:100%"><p>Crabs🦀</p></div>
+<div class="food-box"><img src="icecream2.jpg" style="width:100%"><p>Ice Cream🍨</p></p></div>
+<button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<!-- FOOD 2 -->
+<div id="food2" class="screen">
+<h2>My Food</h2>
+<div class="food-box"><img src="chicken2.jpg" style="width:100%"><p>Chicken🍗</p></div>
+<div class="food-box"><img src="pizza.jpg" style="width:100%"><p>Pizza🍕</p></div>
+<div class="food-box"><img src="icecream.jpg" style="width:100%"><p>Ice Cream🍨</p></div>
+<button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<!-- SONG 1 -->
+<div id="song1" class="screen">
+<h2>Her Song 🎶</h2>
+
+<button onclick="startSong1()">Play</button>
+<button onclick="music1.pause()">Pause</button>
+
+<div class="lyrics-wrapper">
+  <div class="song-title">Enchanted by Taylor Swift ‧ 2010</div>
+  <video autoplay muted loop><source src="bg1.mp4"></video>
+  <div class="overlay"></div>
+  <div id="lyrics1" class="lyrics"></div>
+</div>
+
+<audio id="music1" loop><source src="music1.mp4"></audio>
+
+<button class="back" onclick="goHome();music1.pause()">Back</button>
+</div>
+
+<!-- SONG 2 -->
+<div id="song2" class="screen">
+<h2>My Song 🎶</h2>
+
+<button onclick="startSong2()">Play</button>
+<button onclick="music2.pause()">Pause</button>
+
+<div class="lyrics-wrapper">
+  <div class="song-title">Counting Stars</div>
+  <video autoplay muted loop><source src="bg2.mp4"></video>
+  <div class="overlay"></div>
+  <div id="lyrics2" class="lyrics"></div>
+</div>
+
+<audio id="music2" loop><source src="music2.mp4"></audio>
+
+<button class="back" onclick="goHome();music2.pause()">Back</button>
+</div>
+
+<script>
+
+/* NAV */
+function openPage(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("home").classList.remove("active");
+}
+
+function goHome(){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("home").classList.add("active");
+}
+
+/* MUSIC */
+let music1=document.getElementById("music1");
+let music2=document.getElementById("music2");
+
+/* LYRICS */
+const lines1 = [
+["This is me praying that",120,600],
+["This was the very first page",90,400],
+["Not where the story line ends",90,500],
+["My thoughts will echo your name, until I see you again",100,1000],
+[" These are the words I held back, as I was leaving too soon",80,1000],
+["I was enchanted to meet you",90,2400],
+["Please don't be in love with someone else",80,3000],
+["Please don't have somebody waiting on you",70,3000],
+["Please don't be in love with someone else",70,3000],
+["Please don't have somebody waiting on you",70,1000],
+];
+
+const lines2 = [
+["I see this life",70,200],
+["Like a swinging vine",60,200],
+["Swing my heart across the line",50,200],
+["In my face is flashing signs",60,200],
+["Seek it out and ye shall find",60,200],
+["Old, but I'm not that old",60,200],
+["Young, but I'm not that bold",50,200],
+["And I don't think the world is sold",50,200],
+["I'm just doing what we're told",50,200],
+];
+/* TYPE */
+function type(box,text,cls,speed=60){
+  return new Promise(res=>{
+    let el=document.createElement("span");
+    el.className="line "+cls;
+    box.appendChild(el);
+
+    if(text===""){
+      el.innerHTML="&nbsp;";
+      res();
+      return;
+    }
+
+    let i=0;
+    function t(){
+      if(i<text.length){
+        el.innerHTML=text.substring(0,i)+"<span class='cursor'>▌</span>";
+        i++;
+        setTimeout(t,speed);
+      }else{
+        el.innerHTML=text;
+        res();
+      }
+    }
+    t();
+  });
+}
+
+/* SONG 1 */
+async function startSong1(){
+  const box=document.getElementById("lyrics1");
+  box.innerHTML="";
+  music1.currentTime=0;
+  music1.play();
+
+  await sleep(1000);
+
+  for(let i=0;i<lines1.length;i++){
+    await type(box,lines1[i][0],"song1",lines1[i][1]);
+    await sleep(lines1[i][2]);
+  }
+}
+
+/* SONG 2 */
+async function startSong2(){
+  const box=document.getElementById("lyrics2");
+  box.innerHTML="";
+  music2.currentTime=0;
+  music2.play();
+
+await sleep(3300);
+
+  for(let i=0;i<lines2.length;i++){
+    await type(box,lines2[i][0],"song2",lines2[i][1]);
+    await sleep(lines2[i][2]);
+  }
+}
+
+/* SLEEP */
+function sleep(ms){
+  return new Promise(r=>setTimeout(r,ms));
+}
+
+</script>
+
+</body>
+</html>
